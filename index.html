@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>برنامج الشنار</title>
+<link rel="stylesheet" href="fonts.css">
+<style>
+  :root{
+    --navy:#174A68;
+    --navy-dark:#0F3550;
+    --navy-deep:#0B2A40;
+    --green:#7AB93C;
+    --green-dark:#5F9A2C;
+    --ink:#16394D;
+    --muted:#5B6B77;
+    --line:#D6E3EC;
+    --bg:#F2F7FA;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{
+    font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.7;
+  }
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px;width:100%}
+
+  header{background:var(--navy-deep);border-bottom:1px solid rgba(255,255,255,.08)}
+  .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:30px 0 22px}
+  .topbar img.logo{height:46px;width:auto;display:block}
+  .names{display:flex;flex-direction:column;align-items:flex-end;gap:0;color:#fff}
+  .names .en{font-size:17px;font-weight:700;letter-spacing:.6px;line-height:1.2}
+  .names .sub{font-size:12px;opacity:.75;line-height:1.2}
+
+  .hero{
+    background:
+      radial-gradient(120% 90% at 85% 0%, rgba(122,185,60,.22) 0%, rgba(122,185,60,0) 55%),
+      linear-gradient(180deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color:#fff;
+    padding:56px 0 96px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+  .eyebrow{
+    display:inline-block;
+    font-size:13px;
+    letter-spacing:.4px;
+    color:#CDE3A8;
+    border:1px solid rgba(205,227,168,.35);
+    border-radius:999px;
+    padding:4px 14px;
+    margin-bottom:18px;
+  }
+  h1{font-size:44px;line-height:1.25;margin:0 0 14px;font-weight:700}
+  .lede{margin:0 0 26px;font-size:18px;color:#DCE9F1;max-width:34ch}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+  .chips li{
+    font-size:14px;
+    background:rgba(255,255,255,.09);
+    border:1px solid rgba(255,255,255,.16);
+    color:#EAF3F8;
+    border-radius:8px;
+    padding:6px 14px;
+  }
+
+  .dl-card{
+    background:#fff;
+    border-radius:18px;
+    padding:34px 32px 30px;
+    box-shadow:0 26px 60px rgba(6,28,44,.35);
+    text-align:center;
+    color:var(--ink);
+  }
+  .dl-card .label{
+    font-size:14px;
+    letter-spacing:.6px;
+    color:var(--muted);
+    margin:0 0 18px;
+  }
+  .btn{
+    display:block;
+    width:100%;
+    background:linear-gradient(180deg, var(--green) 0%, var(--green-dark) 100%);
+    color:#fff;
+    text-decoration:none;
+    font-family:inherit;
+    font-size:22px;
+    font-weight:700;
+    padding:18px 24px;
+    border-radius:12px;
+    box-shadow:0 10px 22px rgba(95,154,44,.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(95,154,44,.42)}
+  .btn:active{transform:translateY(0)}
+  .dl-note{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    margin:18px 0 0;
+    font-size:14px;
+    color:var(--muted);
+  }
+  .dl-note .tick{
+    width:18px;height:18px;flex:none;
+    border-radius:50%;
+    background:var(--green);
+    color:#fff;
+    font-size:12px;
+    line-height:18px;
+    text-align:center;
+  }
+
+  .shot-wrap{margin-top:-58px;padding-bottom:56px}
+  .shot{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:10px;
+    box-shadow:0 30px 70px rgba(15,53,80,.18);
+  }
+  .shot img{display:block;width:100%;height:auto;border-radius:9px}
+  .caption{
+    text-align:center;
+    color:var(--muted);
+    font-size:14px;
+    margin:16px 0 0;
+  }
+
+  footer{
+    border-top:1px solid var(--line);
+    background:#fff;
+    padding:18px 0;
+    text-align:center;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  @media (max-width:860px){
+    .hero{padding:40px 0 84px}
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    h1{font-size:34px}
+    .lede{font-size:16px;max-width:none}
+    .dl-card{padding:26px 22px 24px}
+    .btn{font-size:20px;padding:16px 20px}
+    .shot-wrap{margin-top:-46px;padding-bottom:40px}
+    .caption{font-size:13px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="topbar">
+      <img class="logo" src="logo-transparent.png" alt="الشنار">
+      <div class="names">
+        <div class="en">S.I.S</div>
+        <div class="sub">Technical &amp; Commercial</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="eyebrow">الشئنار للحلول المتكاملة والتجارة</span>
+        <h1>برنامج الشنار</h1>
+        <p class="lede">كل شغل العروض في مكان واحد على جهازك.</p>
+        <ul class="chips">
+          <li>عروض أسعار</li>
+          <li>نماذج</li>
+          <li>أعمال الدكت</li>
+          <li>مكتبة بنود</li>
+          <li>طباعة</li>
+        </ul>
+      </div>
+      <div class="dl-card">
+        <p class="label">تحميل البرنامج</p>
+        <a class="btn" href="https://github.com/waheed-adel-gharib/shannar-releases/releases/download/v2.1.0/Tashteet-Shannar-2.bat">نزّل البرنامج</a>
+        <p class="dl-note"><span class="tick">✓</span> ملف واحد، وبعد التنزيل دوس عليه دابل كليك</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="shot-wrap">
+  <div class="wrap">
+    <div class="shot">
+      <img src="app.png" alt="شاشة البرنامج">
+    </div>
+    <p class="caption">دي شاشة البرنامج زي ما هي على الجهاز.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">الشنار S.I.S Technical &amp; Commercial</div>
+</footer>
+
+</body>
+</html>
